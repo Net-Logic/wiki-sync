@@ -19,17 +19,21 @@ function range(label, value) {
   return `'''${label}''' ${escapeWikiText(String(value.min))} à ${escapeWikiText(String(value.max))}`
 }
 
+// A card styled by the nl-header rules of MediaWiki:Common.css (site/common.css); without them the lines stack
 export function buildHeader({ logoFile, version, product, download }) {
-  const lines = [
-    `'''Version''' ${escapeWikiText(version)}`,
-    range('Dolibarr', product?.dolibarr),
-    range('PHP', product?.php),
-    download ? `[${download.url.replace(/\]/g, '%5D')} ${download.label}]` : null
-  ].filter(line => line !== null)
-  const cells = []
+  const compat = [range('Dolibarr', product?.dolibarr), range('PHP', product?.php)].filter(part => part !== null)
+  const lines = ['<div class="nl-header">']
   if (logoFile) {
-    cells.push(`| [[File:${logoFile}]]`)
+    lines.push(`<div class="nl-header-logo">[[File:${logoFile}|x160px|link=]]</div>`)
   }
-  cells.push(`| ${lines.join('<br/>')}`)
-  return ['{| class="wikitable"', '|- style="vertical-align:top;"', ...cells, '|}'].join('\n')
+  lines.push('<div class="nl-header-body">')
+  lines.push(`<div class="nl-header-version">'''Version''' ${escapeWikiText(version)}</div>`)
+  if (compat.length) {
+    lines.push(`<div class="nl-header-compat">${compat.join(' · ')}</div>`)
+  }
+  if (download) {
+    lines.push(`<div class="nl-header-download">[${download.url.replace(/\]/g, '%5D')} ${download.label}]</div>`)
+  }
+  lines.push('</div>', '</div>')
+  return lines.join('\n')
 }

@@ -10,20 +10,28 @@ test('download link: page.yml first, then DoliStore, else none', () => {
   assert.equal(downloadLink({ download: null }, null), null)
 })
 
-test('full header', () => {
+test('full header: a nl-header card with logo, version, compatibility and download button', () => {
   const header = buildHeader({ logoFile: 'Prune-logo.png', version: '2.0.4', product, download: downloadLink({ download: null }, product) })
   assert.equal(header, [
-    '{| class="wikitable"',
-    '|- style="vertical-align:top;"',
-    '| [[File:Prune-logo.png]]',
-    "| '''Version''' 2.0.4<br/>'''Dolibarr''' V20 à V24<br/>'''PHP''' 7.4 à 8.5<br/>[https://www.dolistore.com/product.php?id=646&l=fr Télécharger sur DoliStore]",
-    '|}'
+    '<div class="nl-header">',
+    '<div class="nl-header-logo">[[File:Prune-logo.png|x160px|link=]]</div>',
+    '<div class="nl-header-body">',
+    `<div class="nl-header-version">'''Version''' 2.0.4</div>`,
+    `<div class="nl-header-compat">'''Dolibarr''' V20 à V24 · '''PHP''' 7.4 à 8.5</div>`,
+    '<div class="nl-header-download">[https://www.dolistore.com/product.php?id=646&l=fr Télécharger sur DoliStore]</div>',
+    '</div>',
+    '</div>'
   ].join('\n'))
 })
 
 test('minimal header: no logo, no product, no download', () => {
   assert.equal(
     buildHeader({ logoFile: null, version: '1.0', product: null, download: null }),
-    "{| class=\"wikitable\"\n|- style=\"vertical-align:top;\"\n| '''Version''' 1.0\n|}"
+    `<div class="nl-header">\n<div class="nl-header-body">\n<div class="nl-header-version">'''Version''' 1.0</div>\n</div>\n</div>`
   )
+})
+
+test('compatibility line with only one of the ranges', () => {
+  const header = buildHeader({ logoFile: null, version: '1.0', product: { php: { min: '8.1', max: '8.4' } }, download: null })
+  assert.match(header, /<div class="nl-header-compat">'''PHP''' 8\.1 à 8\.4<\/div>/)
 })

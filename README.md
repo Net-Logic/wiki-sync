@@ -104,6 +104,12 @@ reported by the dry run and refused by a real run. The workflow needs the reposi
 
 By hand: `node bin/wiki-sync.mjs --home home/accueil.yml [--submit [--force]]` (same environment variables).
 
+## Site stylesheet
+
+[`site/common.css`](site/common.css) is the content of `MediaWiki:Common.css`: Net-Logic look (sans-serif headings with a red
+rule, table of contents, tables, code, quotes) and the `nl-header` card of the generated module header. It is not
+synced: after a change, copy it by hand into `MediaWiki:Common.css` (an interface administrator account).
+
 ## Development
 
 `npm test` (node:test, no network).
