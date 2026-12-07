@@ -54,6 +54,9 @@ groups:
       - page: NetLogistics
         logo: NetLogistics-cover.jpg
         description: "Inventaire, réceptions fournisseurs et préparation des expéditions à la douchette code-barre ou au PDA"
+      - page: Blocage encours client
+        logo: BlocageEncoursClient-cover.png
+        description: "Propositions, commandes et expéditions bloquées à la validation pour un client hors encours ou en retard de paiement"
       - page: DoliEsign
         logo: doliesign_250x250.png
         description: "Signature électronique des documents Dolibarr"
