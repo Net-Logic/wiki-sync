@@ -15,7 +15,7 @@ const EMAIL = /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/
 const HERO = '<div style="padding:18px 22px; margin-bottom:20px; border-radius:8px; background:linear-gradient(90deg,#f3f6fb,#ffffff); border:1px solid #dbe3ef;">'
 const GRID = '<div style="display:flex; flex-wrap:wrap; gap:16px; margin:12px 0 24px;">'
 // Fixed width: a short last row keeps the size of the other cards
-const CARD = '<div style="flex:0 1 280px; box-sizing:border-box; border:1px solid #c8ccd1; border-radius:8px; padding:14px 16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08);">'
+const CARD = '<div style="flex:1 1 240px; max-width:340px; box-sizing:border-box; border:1px solid #c8ccd1; border-radius:8px; padding:14px 16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08);">'
 
 function checkKeys(data, allowed, where) {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {

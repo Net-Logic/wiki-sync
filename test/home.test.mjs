@@ -66,7 +66,7 @@ test('renders the heading block, one grid per group and the contact', () => {
 test('a card: fixed width, logo linked to the page, name, description, links', () => {
   const body = renderHome(loadHome(homeFile()))
   assert.ok(body.includes([
-    '<div style="flex:0 1 280px; box-sizing:border-box; border:1px solid #c8ccd1; border-radius:8px; padding:14px 16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08);">',
+    '<div style="flex:1 1 240px; max-width:340px; box-sizing:border-box; border:1px solid #c8ccd1; border-radius:8px; padding:14px 16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08);">',
     '<div style="display:flex; gap:14px; align-items:center;">[[File:Doli365-Doli365_250x250.png|64px|link=Doli 365]]<div style="font-size:115%;">\'\'\'[[Doli 365|Doli 365]]\'\'\'</div></div>',
     '<div style="margin:10px 0 8px;">E-mails Dolibarr via Microsoft 365</div>',
     '<div style="font-size:90%;">[[Doli 365|Documentation]] · [https://www.dolistore.com/product.php?id=647&l=fr DoliStore]</div>',
