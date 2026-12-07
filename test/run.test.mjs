@@ -48,7 +48,7 @@ test('dry-run writes the three files and never logs in', async () => {
   assert.deepEqual(result.images, { upload: ['logo.png', 'screen.png'], unchanged: [], unused: [] })
   assert.deepEqual(names(api.calls), ['readPage', 'fileSha1s', 'preSaveTransform', 'parse'])
   const page = readFileSync(join(opts.out, 'page.wiki'), 'utf8')
-  assert.match(page, /\[\[File:Prune-logo\.png\]\]/)
+  assert.match(page, /\[\[File:Prune-logo\.png\|x160px\|link=\]\]/)
   assert.match(page, /'''Version''' 2\.0\.4/)
   assert.match(page, /\[\[File:Prune-screen\.png\|800px\|Écran\]\]/)
   assert.match(page, /<!-- wiki-sync: sha256=[0-9a-f]{64} -->\n$/)
