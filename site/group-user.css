@@ -1,0 +1,4 @@
+/* MediaWiki:Group-user.css de https://wiki.netlogic.fr : source dans Net-Logic/wiki-sync (site/group-user.css).
+   Chargé seulement pour les utilisateurs connectés : réaffiche ce que MediaWiki:Common.css masque aux visiteurs. */
+body #p-views,
+body #p-tb { display: block; }

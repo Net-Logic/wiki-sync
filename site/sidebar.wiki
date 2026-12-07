@@ -1,0 +1,24 @@
+* navigation
+** mainpage|mainpage-description
+* Modules
+** Blocage encours client|Blocage encours client
+** Commander aux fournisseurs|Commander aux fournisseurs
+** Corbeille|Corbeille
+** DocConverter|DocConverter
+** Doli 365|Doli 365
+** DoliEsign|DoliEsign
+** Email Template Manager|Email Template Manager
+** Envelope Sign|Envelope Sign
+** Étiquettes ZPL|Étiquettes ZPL
+** Galerie d'Images|Galerie d'images
+** Recapta|Google reCAPTCHA v3
+** NetLogistics|NetLogistics
+** Office Editor|Office Editor
+** Relance Facture Globale|Relance Facture Globale
+* Librairie commune
+** Prune|Librairies Prune
+* Net-Logic
+** https://www.netlogic.fr|Site Net-Logic
+** mailto:dolibarr@netlogic.fr|Contact
+* SEARCH
+* TOOLBOX

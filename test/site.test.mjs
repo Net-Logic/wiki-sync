@@ -1,0 +1,22 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { loadHome } from '../src/home.mjs'
+
+// MediaWiki:Sidebar is pasted by hand: it must keep listing every module card of the home page
+test('site/sidebar.wiki links every page of home/accueil.yml', () => {
+  const sidebar = readFileSync(new URL('../site/sidebar.wiki', import.meta.url), 'utf8')
+  const links = new Set(sidebar.split('\n').filter(line => line.startsWith('** ')).map(line => line.slice(3).split('|')[0]))
+  const home = loadHome(new URL('../home/accueil.yml', import.meta.url).pathname)
+  const missing = home.groups.flatMap(group => group.modules.map(module => module.page)).filter(page => !links.has(page))
+  assert.deepEqual(missing, [])
+})
+
+test('site/group-user.css shows again what site/common.css hides from visitors', () => {
+  const common = readFileSync(new URL('../site/common.css', import.meta.url), 'utf8')
+  const groupUser = readFileSync(new URL('../site/group-user.css', import.meta.url), 'utf8')
+  const hidden = common.match(/((?:#p-[a-z]+,?\s*)+)\{\s*display:\s*none;\s*\}/)[1].match(/#p-[a-z]+/g)
+  for (const id of hidden) {
+    assert.match(groupUser, new RegExp(`body ${id}\\b`), `${id} is not shown again for logged-in users`)
+  }
+})

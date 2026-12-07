@@ -110,6 +110,13 @@ By hand: `node bin/wiki-sync.mjs --home home/accueil.yml [--submit [--force]]` (
 rule, table of contents, tables, code, quotes) and the `nl-header` card of the generated module header. It is not
 synced: after a change, copy it by hand into `MediaWiki:Common.css` (an interface administrator account).
 
+The other files of `site/` are copied by hand the same way:
+
+- [`site/group-user.css`](site/group-user.css) → `MediaWiki:Group-user.css`: loaded for logged-in users only, it shows
+  again the tabs (Lire, Voir le texte source, Voir l'historique) and the toolbox that `common.css` hides from visitors.
+- [`site/sidebar.wiki`](site/sidebar.wiki) → `MediaWiki:Sidebar`: the side menu, one link per module card. A test fails
+  when a page of `home/accueil.yml` is missing from it: add the module there too.
+
 ## Development
 
 `npm test` (node:test, no network).
