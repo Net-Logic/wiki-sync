@@ -16,6 +16,11 @@
 /* Logo Net-Logic (160x170) ramené à la taille prévue par l'habillage, centré avec ses marges */
 .mw-wiki-logo { background-size: auto 135px; }
 
+/* Visiteurs : ni onglets Lire / Voir le texte source / Voir l'historique, ni boîte à outils.
+   MediaWiki:Group-user.css (site/group-user.css) les réaffiche pour les utilisateurs connectés. */
+#p-views,
+#p-tb { display: none; }
+
 /* ---- Texte ---- */
 .mw-body {
 	color: var(--nl-ink);
