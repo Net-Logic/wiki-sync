@@ -51,6 +51,9 @@ groups:
       - page: DocConverter
         logo: DocConverter-cover.png
         description: "Documents ODT convertis en PDF par un service Gotenberg distant, sans LibreOffice sur le serveur web"
+      - page: NetLogistics
+        logo: NetLogistics-cover.jpg
+        description: "Inventaire, réceptions fournisseurs et préparation des expéditions à la douchette code-barre ou au PDA"
       - page: DoliEsign
         logo: doliesign_250x250.png
         description: "Signature électronique des documents Dolibarr"
