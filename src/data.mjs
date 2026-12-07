@@ -22,7 +22,9 @@ export function loadModule(modulePath, descriptorPath) {
   if (page.logo && !images.has(page.logo)) {
     throw new Error(`page.yml logo "${page.logo}" not found in wiki/images`)
   }
-  const version = readModuleVersion(readFileSync(resolve(modulePath, descriptorPath), 'utf8'))
+  const changelogPath = resolve(modulePath, 'ChangeLog.md')
+  const changelog = existsSync(changelogPath) ? readFileSync(changelogPath, 'utf8') : null
+  const version = readModuleVersion(readFileSync(resolve(modulePath, descriptorPath), 'utf8'), changelog)
   const product = readProduct(resolve(modulePath, 'dolistore', 'product.yml'))
   return { page, markdown, images, version, product }
 }

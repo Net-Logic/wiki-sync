@@ -25,6 +25,10 @@ download: https://...        # optional, default: the DoliStore product of dolis
 The page starts with a generated header: logo, version (from the descriptor), Dolibarr and PHP range and
 DoliStore link (from `dolistore/product.yml` when present).
 
+The version is the literal `$this->version = 'x.y.z'` of the descriptor. A descriptor that computes it with
+`$this->version = $this->getVersionFromMD();` takes the first `## x.y.z` heading of `ChangeLog.md`, at the root of
+the module.
+
 ## Markdown
 
 Headings, paragraphs, **bold**, *italic*, `code`, code blocks, lists (nested), tables, quotes, rules and

@@ -53,3 +53,11 @@ test('image file names are checked, dot files ignored', () => {
   assert.throws(() => loadModule(makeModule({ 'wiki/images/mon écran.png': 'x' }), DESCRIPTOR), /image names use letters/)
   assert.throws(() => loadModule(makeModule({ 'wiki/images/doc.pdf': 'x' }), DESCRIPTOR), /image names use letters/)
 })
+
+test('reads the version from ChangeLog.md for a descriptor calling getVersionFromMD', () => {
+  const dir = makeModule({
+    [DESCRIPTOR]: "<?php\n\t\t$this->version = $this->getVersionFromMD();\n",
+    'ChangeLog.md': '# CHANGELOG\n\n## 1.3.8\n- fix\n'
+  })
+  assert.equal(loadModule(dir, DESCRIPTOR).version, '1.3.8')
+})
