@@ -17,7 +17,9 @@
 	color: var(--nl-red);
 }
 .vector-header .mw-logo-icon {
-	border-radius: 6px;
+	/* L'icône déclarée (160x75) est rectangulaire : garder ses proportions au lieu du carré de 50 px */
+	width: auto;
+	height: 44px;
 }
 
 /* Masqué aux visiteurs */
@@ -61,9 +63,28 @@
 
 /* ---- Pied de page allégé ---- */
 #footer-icons,
-#footer-info-renderedwith { display: none; }
+#footer-info #footer-info-renderedwith { display: none; }
 .mw-footer {
 	border-top: 1px solid var(--nl-line);
 	font-family: var(--nl-sans);
 	color: var(--nl-muted);
+}
+
+/* ---- Écrans étroits : les tableaux et blocs de code défilent au lieu d'élargir la page ---- */
+@media (max-width: 720px) {
+	.mw-body-content table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+	}
+	.mw-body-content pre {
+		overflow-x: auto;
+	}
+	.mw-body-content code {
+		overflow-wrap: anywhere;
+	}
+	.mw-body-content img {
+		max-width: 100%;
+		height: auto;
+	}
 }
