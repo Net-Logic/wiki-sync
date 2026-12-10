@@ -28,6 +28,9 @@
 /* Pas de mode sombre : le contenu (cartes, encadrés) est pensé en clair */
 #skin-client-prefs-skin-theme { display: none; }
 
+/* ---- Titre de la page : seul le filet rouge de #firstHeading (common.css), pas le trait gris de Vector ---- */
+.vector-page-titlebar::after { display: none; }
+
 /* ---- Titres du contenu : un seul filet, porté par l'enveloppe .mw-heading de Vector 2022 ---- */
 .mw-body-content .mw-heading1 h1,
 .mw-body-content .mw-heading2 h2 {
@@ -75,6 +78,10 @@
 	.mw-body-content table {
 		display: block;
 		max-width: 100%;
+		overflow-x: auto;
+	}
+	/* common.css donne overflow: hidden aux wikitable (coins arrondis) : sans cette règle elles seraient coupées */
+	.mw-body-content table.wikitable {
 		overflow-x: auto;
 	}
 	.mw-body-content pre {
