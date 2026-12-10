@@ -1,0 +1,97 @@
+/* MediaWiki:Vector-2022.css de https://wiki.netlogic.fr : source dans Net-Logic/wiki-sync (site/vector-2022.css).
+   Chargé seulement avec l'habillage Vector 2022, après MediaWiki:Common.css (site/common.css) dont il reprend
+   les variables --nl-*. Il habille le cadre ; le contenu reste dans common.css. */
+
+/* ---- Barre du haut ---- */
+.vector-header-container .mw-header {
+	border-bottom: 1px solid var(--nl-line);
+}
+.vector-header .mw-logo-wordmark {
+	color: var(--nl-ink);
+	font-family: var(--nl-sans);
+	font-weight: 700;
+	font-size: 1.2rem;
+	letter-spacing: -0.01em;
+}
+.vector-header .mw-logo:hover .mw-logo-wordmark {
+	color: var(--nl-red);
+}
+.vector-header .mw-logo-icon {
+	/* L'icône déclarée (160x75) est rectangulaire : garder ses proportions au lieu du carré de 50 px */
+	width: auto;
+	height: 44px;
+}
+
+/* Masqué aux visiteurs */
+#p-associated-pages, #vector-page-tools-dropdown, .vector-page-toolbar { display: none; }
+
+/* Pas de mode sombre : le contenu (cartes, encadrés) est pensé en clair */
+#skin-client-prefs-skin-theme { display: none; }
+
+/* ---- Titre de la page : seul le filet rouge de #firstHeading (common.css), pas le trait gris de Vector ---- */
+.vector-page-titlebar::after { display: none; }
+
+/* ---- Titres du contenu : un seul filet, porté par l'enveloppe .mw-heading de Vector 2022 ---- */
+.mw-body-content .mw-heading1 h1,
+.mw-body-content .mw-heading2 h2 {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+.mw-body-content .mw-heading1 {
+	border-bottom: 2px solid var(--nl-red);
+}
+.mw-body-content .mw-heading2 {
+	border-bottom: 1px solid var(--nl-line);
+}
+
+/* ---- Sommaire épinglé à gauche ---- */
+.vector-toc .vector-toc-list-item-active > .vector-toc-link,
+.vector-toc .vector-toc-list-item-active > .vector-toc-link .vector-toc-text {
+	color: var(--nl-red);
+	font-weight: 600;
+}
+.vector-toc .vector-toc-link:hover {
+	color: var(--nl-red);
+}
+.vector-pinned-container .vector-toc {
+	border-left: 3px solid var(--nl-red);
+	padding-left: 0.6rem;
+}
+
+/* ---- Liens du cadre (menus, pied) ---- */
+.vector-menu-content a,
+.vector-pinnable-header-label {
+	font-family: var(--nl-sans);
+}
+
+/* ---- Pied de page allégé ---- */
+#footer-icons,
+#footer-info #footer-info-renderedwith { display: none; }
+.mw-footer {
+	border-top: 1px solid var(--nl-line);
+	font-family: var(--nl-sans);
+	color: var(--nl-muted);
+}
+
+/* ---- Écrans étroits : les tableaux et blocs de code défilent au lieu d'élargir la page ---- */
+@media (max-width: 720px) {
+	.mw-body-content table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+	}
+	/* common.css donne overflow: hidden aux wikitable (coins arrondis) : sans cette règle elles seraient coupées */
+	.mw-body-content table.wikitable {
+		overflow-x: auto;
+	}
+	.mw-body-content pre {
+		overflow-x: auto;
+	}
+	.mw-body-content code {
+		overflow-wrap: anywhere;
+	}
+	.mw-body-content img {
+		max-width: 100%;
+		height: auto;
+	}
+}

@@ -112,8 +112,12 @@ synced: after a change, copy it by hand into `MediaWiki:Common.css` (an interfac
 
 The other files of `site/` are copied by hand the same way:
 
+- [`site/vector-2022.css`](site/vector-2022.css) → `MediaWiki:Vector-2022.css`: the frame of the default skin, Vector
+  2022 (header, single rule under headings, table of contents, lighter footer), no dark mode; it hides the "Page" tab
+  and the ⋮ tools menu from visitors.
 - [`site/group-user.css`](site/group-user.css) → `MediaWiki:Group-user.css`: loaded for logged-in users only, it shows
-  again the tabs (Lire, Voir le texte source, Voir l'historique) and the toolbox that `common.css` hides from visitors.
+  again what `common.css` and `vector-2022.css` hide from visitors (tabs, toolbox, "Page" tab, ⋮ menu), in both skins.
+  A test fails when a selector hidden from visitors is not shown again here.
 - [`site/sidebar.wiki`](site/sidebar.wiki) → `MediaWiki:Sidebar`: the side menu, one link per module card. A test fails
   when a page of `home/accueil.yml` is missing from it: add the module there too.
 
