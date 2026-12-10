@@ -20,3 +20,16 @@ test('site/group-user.css shows again what site/common.css hides from visitors',
     assert.match(groupUser, new RegExp(`body ${id}\\b`), `${id} is not shown again for logged-in users`)
   }
 })
+
+test('site/group-user.css shows again what site/vector-2022.css hides from visitors', () => {
+  const v22 = readFileSync(new URL('../site/vector-2022.css', import.meta.url), 'utf8')
+  const groupUser = readFileSync(new URL('../site/group-user.css', import.meta.url), 'utf8')
+  const rule = v22.match(/\/\* Masqué aux visiteurs \*\/\s*([^{]+)\{\s*display:\s*none;\s*\}/)
+  assert.ok(rule, 'no "Masqué aux visiteurs" rule in site/vector-2022.css')
+  const selectors = rule[1].split(',').map(s => s.trim()).filter(Boolean)
+  assert.ok(selectors.includes('#p-associated-pages'))
+  assert.ok(selectors.includes('#vector-page-tools-dropdown'))
+  for (const s of selectors) {
+    assert.ok(groupUser.includes(`body ${s}`), `${s} is not shown again for logged-in users`)
+  }
+})

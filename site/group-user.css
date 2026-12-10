@@ -1,4 +1,11 @@
 /* MediaWiki:Group-user.css de https://wiki.netlogic.fr : source dans Net-Logic/wiki-sync (site/group-user.css).
-   Chargé seulement pour les utilisateurs connectés : réaffiche ce que MediaWiki:Common.css masque aux visiteurs. */
+   Chargé seulement pour les utilisateurs connectés : réaffiche ce que MediaWiki:Common.css (site/common.css) et
+   MediaWiki:Vector-2022.css (site/vector-2022.css) masquent aux visiteurs. */
 body #p-views,
 body #p-tb { display: block; }
+
+/* Vector 2022 : les onglets sont une rangée flex, l'onglet « Page », le menu ⋮ et leur barre des blocs */
+body.skin-vector-2022 #p-views { display: flex; }
+body #p-associated-pages,
+body #vector-page-tools-dropdown,
+body .vector-page-toolbar { display: block; }
